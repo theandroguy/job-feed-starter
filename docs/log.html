@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job feed: work log</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:auto;padding:1rem;line-height:1.5}
+pre{overflow-x:auto;background:#8882;padding:.75rem}
+</style>
+</head>
+<body>
+<h1>Work log</h1>
+<p>Times are IST (+05:30). See also <a href="steps.html">the steps</a>.</p>
+
+<h2>2026-12-07, before 19:29: first look</h2>
+<ul>
+<li>Read <code>ISSUE.md</code>, <code>README.md</code>, <code>jobfeed/feed.py</code> and <code>tests/test_feed.py</code>.</li>
+<li><code>data/jobs.json</code> has 325 posts. Cities appear in mixed forms (<code>bangalore</code>, <code>Bengaluru</code>, <code>PUNE</code>, <code>Pune</code>), some titles are all capitals, some URLs carry <code>?utm_source=feed</code>.</li>
+<li>Risks noted: duplicates must compare normalized cities; some "Senior Software Engineer" posts are marked "Fresher".</li>
+</ul>
+
+<h2>2026-12-07 19:29: spec check</h2>
+<p><code>spec.txt</code> is 0 bytes, so <code>ISSUE.md</code> is used as the spec. Agreed rules: explain each step and wait for approval, no code comments, tests unchanged, function names unchanged.</p>
+
+<h2>2026-12-07 19:30: step 1, starting test results</h2>
+<p>Ensured <code>pytest</code> is available, then ran <code>python -m pytest -q</code>. No code changed.</p>
+<pre>FAILED test_city_aliases_ignore_case: normalize_city("Bangalore") returned "Bangalore", expected "Bengaluru"
+FAILED test_min_years_takes_the_lowest_number: min_years("0-2 yrs") returned 2, expected 0
+FAILED test_dedupe_ignores_case_and_tracking_params: len(dedupe([a, b])) was 2, expected 1
+3 failed in 0.26s</pre>
+
+<h2>2026-12-07 19:33: spec.txt received</h2>
+<p><code>spec.txt</code> now has content (2034 bytes). Changes to the plan: only ONE track is required, the work goes to a public GitHub repo, prompts must be submitted, deadline is 10 December 2026 11:59 pm IST. The earlier plan to do both tracks is dropped.</p>
+
+<h2>Prompts used (lightly edited for readability)</h2>
+<ol>
+<li>I'm working on this assignment and the details are in spec.txt. Can you guide me on how to approach it?</li>
+<li>Keep two HTML files in a docs folder and update them at each step: one with the steps to finish the task, one logging how we did each step, with timestamps, so nothing is lost. Before each step, tell me how you'll do it. Follow the spec strictly, and no comments in the code.</li>
+<li>Yes.</li>
+<li>spec.txt isn't empty, please check again.</li>
+<li>Yes, go ahead.</li>
+<li>Backend.</li>
+<li>Yes, write the notes in plain language, no jargon.</li>
+<li>Push with docs.</li>
+</ol>
+
+<h2>2026-12-07 19:34: step 2, bugs fixed</h2>
+<ul>
+<li><code>min_years</code> took the last number; it now takes the smallest.</li>
+<li><code>normalize_city</code> looked up aliases case-sensitively; it now lowercases first and collapses extra spaces.</li>
+<li><code>dedupe</code> compared raw text; it now compares company, title and normalized city, ignoring case. URL is not compared.</li>
+<li><code>fresher_feed</code> now filters before deduplicating, so a non-fresher copy cannot hide a fresher one.</li>
+<li><code>load</code> now reads UTF-8 explicitly. Docstrings removed.</li>
+</ul>
+<pre>3 passed in 0.03s
+325 posts, 224 fresher posts, 176 after removing duplicates</pre>
+<p>Known limit: 17 "Senior Software Engineer" posts stay in the feed because their experience field says they accept freshers.</p>
+
+<h2>2026-12-07 19:35: step 3, backend track</h2>
+<ul>
+<li>Added <code>search()</code> to <code>jobfeed/feed.py</code>: city is normalized, <code>q</code> matches the title ignoring case, newest first.</li>
+<li>Added <code>jobfeed/server.py</code> using the standard library <code>http.server</code>, so there is no framework to install. Port comes from <code>PORT</code>, default 8000.</li>
+<li>Added <code>tests/test_search.py</code>. Existing tests unchanged. Result: 5 passed.</li>
+<li>First live request check failed with "connection refused": it waited a fixed 1.5 s with server errors hidden. The check was changed to wait for the server's startup line, and then passed.</li>
+</ul>
+<pre>200 /jobs?city=Pune&amp;q=analyst   1 result
+200 /jobs                       176 results
+200 /jobs?city=bangalore        24 results
+200 /jobs?city=Nowhere          0 results
+404 /x</pre>
+<p>Limit: data is read once at startup, and there is no pagination.</p>
+
+<h2>2026-12-07 19:36: step 4, notes written</h2>
+<p>Wrote <code>NOTES.md</code> in 10 lines of plain language. The last line says it is not online yet and must be updated if deployment succeeds.</p>
+
+<h2>2026-12-07 19:39: step 5, pushed to GitHub</h2>
+<p>5 tests passed before the push. Public repo: <a href="https://github.com/theandroguy/job-feed-starter">https://github.com/theandroguy/job-feed-starter</a>. <code>spec.txt</code> and Python cache files are left out through <code>.gitignore</code>.</p>
+</body>
+</html>

@@ -1,0 +1,10 @@
+- Broke: "0-2 yrs" was read as 2 years, so many fresher jobs were hidden.
+- Broke: "Bangalore" with a capital B was not recognised as Bengaluru.
+- Broke: the same job showed twice if only the capital letters or city spelling differed.
+- Changed: fixed all three. All tests pass, and I did not edit the given ones.
+- Changed: added job search by city and job title, newest first, at /jobs (run: python -m jobfeed.server).
+- Changed: added two small tests for the search.
+- Threw away: the web page option (I picked backend), and extra libraries (plain Python was enough).
+- Limit: some "Senior" jobs still appear because the post itself says freshers can apply.
+- Limit: all results come in one long list, and new data needs a restart.
+- Limit: not put online yet, so it only runs on your own computer.

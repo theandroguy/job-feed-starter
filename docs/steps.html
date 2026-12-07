@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job feed: steps</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:auto;padding:1rem;line-height:1.5}
+li{margin-bottom:.75rem}
+</style>
+</head>
+<body>
+<h1>Steps to complete the task</h1>
+<p>Spec used: <code>spec.txt</code>, with <code>ISSUE.md</code>. Deadline: Thursday 10 December 2026, 11:59 pm IST. See also <a href="log.html">the work log</a>.</p>
+<ol>
+<li><strong>Set up docs and record the starting test results</strong> (done)<br>Run <code>python -m pytest -q</code>.</li>
+<li><strong>Fix the three bugs in <code>jobfeed/feed.py</code></strong> (done)<br>Lowest experience number, case-insensitive city aliases, duplicate detection that ignores case and tracking parameters. Tests are not edited.</li>
+<li><strong>Do ONE track</strong> (backend track chosen; code done, deployment pending)<br>Backend: <code>search(jobs, city=None, role_contains=None, fresher_only=True)</code> and <code>GET /jobs?city=Pune&amp;q=analyst</code>, deployed if possible.<br>Frontend: one mobile-first page with a city filter and a search box, deployed.<br>Run locally: <code>python -m jobfeed.server</code>, then open <code>http://localhost:8000/jobs?city=Pune&amp;q=analyst</code>.</li>
+<li><strong>Write <code>NOTES.md</code></strong> (done)<br>What broke, what changed, what was thrown away, 10 lines at most.</li>
+<li><strong>Push to a public GitHub repo</strong> (done)<br>Function names unchanged. <a href="https://github.com/theandroguy/job-feed-starter">https://github.com/theandroguy/job-feed-starter</a></li>
+<li><strong>Submit</strong> (pending)<br><a href="https://app.youform.com/forms/zp9defmm?track=en">Submission form</a>: GitHub link, live URL, what broke and was thrown away, prompts used, joining date, commute, 12-month goal, expected CTC.</li>
+</ol>
+</body>
+</html>
